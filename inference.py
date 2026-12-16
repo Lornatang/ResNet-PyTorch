@@ -87,7 +87,7 @@ def main():
     print(f"Build `{args.model_arch_name}` model successfully.")
 
     # Load model weights
-    resnet_model, _, _, _, _, _ = load_state_dict(resnet_model, args.model_weights_path)
+    resnet_model, _, _, _, _, _ = load_state_dict(resnet_model, args.model_weights_path, load_mode="ema")
     print(f"Load `{args.model_arch_name}` model weights `{os.path.abspath(args.model_weights_path)}` successfully.")
 
     # Start the verification mode of the model.

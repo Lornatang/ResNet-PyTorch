@@ -60,7 +60,7 @@ def main() -> None:
     print(f"Build `{config.model_arch_name}` model successfully.")
 
     # Load model weights
-    resnet_model, _, _, _, _, _ = load_state_dict(resnet_model, config.model_weights_path)
+    resnet_model, _, _, _, _, _ = load_state_dict(resnet_model, config.model_weights_path, load_mode="ema")
     print(f"Load `{config.model_arch_name}` "
           f"model weights `{os.path.abspath(config.model_weights_path)}` successfully.")
 

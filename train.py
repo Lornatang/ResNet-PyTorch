@@ -55,7 +55,7 @@ def main():
     print("Define all optimizer scheduler functions successfully.")
 
     print("Check whether to load pretrained model weights...")
-    if config.pretrained_model_weights_path:
+    if config.pretrained_model_weights_path and not config.resume:
         resnet_model, ema_resnet_model, start_epoch, best_acc1, optimizer, scheduler = load_state_dict(
             resnet_model,
             config.pretrained_model_weights_path,
@@ -65,14 +65,14 @@ def main():
             optimizer,
             scheduler)
         print(f"Loaded `{config.pretrained_model_weights_path}` pretrained model weights successfully.")
-    else:
+    elif not config.resume:
         print("Pretrained model weights not found.")
 
     print("Check whether the pretrained model is restored...")
     if config.resume:
         resnet_model, ema_resnet_model, start_epoch, best_acc1, optimizer, scheduler = load_state_dict(
             resnet_model,
-            config.pretrained_model_weights_path,
+            config.resume,
             ema_resnet_model,
             start_epoch,
             best_acc1,

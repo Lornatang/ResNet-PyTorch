@@ -77,6 +77,19 @@ def load_state_dict(
         optimizer.load_state_dict(checkpoint["optimizer"])
         # Load the scheduler model
         scheduler.load_state_dict(checkpoint["scheduler"])
+    elif load_mode == "ema":
+        # Prefer the EMA weights used for validation; fall back to regular weights for old checkpoints.
+        source_state_dict = checkpoint.get("ema_state_dict") or checkpoint["state_dict"]
+        model_state_dict = model.state_dict()
+        ema_state_dict = {}
+        for key, value in source_state_dict.items():
+            if key.startswith("module."):
+                key = key[len("module."):]
+            if key in model_state_dict.keys() and value.size() == model_state_dict[key].size():
+                ema_state_dict[key] = value
+        # Overwrite the model weights to the current model
+        model_state_dict.update(ema_state_dict)
+        model.load_state_dict(model_state_dict)
     else:
         # Load model state dict. Extract the fitted model weights
         model_state_dict = model.state_dict()
